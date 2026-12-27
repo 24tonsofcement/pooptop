@@ -1,0 +1,45 @@
+name: Publish Tabletop Poopbox
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Tabletop Poopbox/**'
+      - 'dist/**'
+      - 'Tabletop-Poopbox.cmd'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: poopbox-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Windows launcher
+        shell: cmd
+        run: |
+          set POOPBOX_SELF_TEST=1
+          call Tabletop-Poopbox.cmd
+          if errorlevel 1 exit /b 1
+      - name: Verify published package
+        shell: pwsh
+        run: |
+          $release = Get-Content dist/release.json -Raw | ConvertFrom-Json
+          $path = "dist/" + $release.asset
+          if ($release.version -notmatch '^\d+\.\d+\.\d+$' -or $release.asset -ne 'Tabletop-Poopbox-project.zip') { throw 'Invalid release manifest' }
+          if ((Get-FileHash $path -Algorithm SHA256).Hash -ine $release.sha256 -or (Get-Item $path).Length -ne $release.bytes) { throw 'Invalid package checksum' }
+          if ((Get-Content 'Tabletop Poopbox/project.godot' -Raw) -notmatch ('(?m)^config/version="' + [regex]::Escape($release.version) + '"\r?$')) { throw 'Project version does not match manifest' }
+      - name: Publish new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $version = (Get-Content dist/release.json -Raw | ConvertFrom-Json).version
+          $tag = "v$version"
+          gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -eq 0) { Write-Host "$tag already published"; exit 0 }
+          gh release create $tag dist/Tabletop-Poopbox-project.zip Tabletop-Poopbox.cmd --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "Tabletop Poopbox $version" --notes "Windows: double-click Tabletop-Poopbox.cmd to download and launch. Keep the same launcher for updates." --latest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
