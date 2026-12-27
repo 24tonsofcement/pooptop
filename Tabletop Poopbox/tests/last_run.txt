@@ -1,0 +1,155 @@
+TABLETOP POOPBOX 0.3.0 — GODOT TEST RESULTS
+Engine: Godot 4.3.stable.official.77dcf97d8 (official Linux editor)
+Editor headless import: exit 0; no script or import errors.
+All five test scripts: exit 0.
+Total functional checks: 126 / 126 passed.
+Static checks: 4244 passed.
+
+Testing used real Godot scenes, physics, the viewport mouse-input path,
+and a local ENet host/client connection. In headless mode the engine's
+dummy renderer logs repeated mesh_get_surface_count messages (Parameter
+"m" is null); this is not visual validation. No GDScript errors were
+observed. The graphical desktop, remote internet sessions, Windows
+gameplay, and statistical fairness of dice were not tested.
+
+
+smoke
+PASS: Main menu opens
+PASS: Start uses supplied image
+PASS: Settings uses supplied image
+PASS: Settings image opens settings
+PASS: Closing main menu settings returns to main menu
+PASS: Begin image starts the game
+PASS: Starter pieces are instantiated
+PASS: Unrequested screenshot functionality removed
+PASS: Unrequested room color presets removed
+PASS: Dice category collapses
+PASS: Dice category expands
+PASS: Objects panel can be hidden
+PASS: Objects panel can be restored
+PASS: Selection panel can be hidden
+PASS: Selection panel can be restored
+PASS: Physical face count d4
+PASS: Valid die value d4
+PASS: Physical face count d6
+PASS: Valid die value d6
+PASS: All six supplied D6 textures are assigned
+PASS: D6 center face is value six
+PASS: Physical face count d8
+PASS: Valid die value d8
+PASS: Physical face count d10
+PASS: Valid die value d10
+PASS: Physical face count d12
+PASS: Valid die value d12
+PASS: Physical face count d20
+PASS: Valid die value d20
+PASS: Physical face count d100
+PASS: Valid die value d100
+PASS: D100 roll available in selection dropdown
+PASS: D100 receives physical roll impulse
+PASS: Draw to hand is a deck dropdown action
+PASS: Draw to hand consumes one card
+PASS: Drawn card enters local private hand
+PASS: Other players cannot see drawn card face
+PASS: Draw five to hand is available
+PASS: Draw five goes directly to hand
+PASS: Draw to table is still available
+PASS: Normal draw produces a public card
+PASS: Grabbing freezes and holds a card
+PASS: Dropping a card directly onto a bag stores it
+PASS: Bag preserves card identity
+PASS: Take out of bag works through dropdown
+PASS: Retrieval restores original item
+PASS: Restored card matches stored card
+PASS: Retrieved item appears beside bag
+PASS: Multi-selection exposes explicit Put in bag
+PASS: Explicit store works
+PASS: Undo restores stored item
+PASS: Redo stores item again
+PASS: Bag returns a non-card object
+PASS: Taking from an empty bag is safe
+PASS: Counter action available
+PASS: Counter changes
+PASS: Lock prevents movement
+PASS: Locked object cannot be grabbed
+PASS: Group action available
+PASS: Group IDs agree
+PASS: Ungroup clears group IDs
+PASS: Rotate changes object orientation
+PASS: Drawing and ruler generate annotations
+PASS: Clear annotations works
+PASS: Physics gravity and table collision run in Godot
+PASS: Camera ray picks the physical counter
+PASS: Custom card image loads
+PASS: Imported card can be stored
+PASS: Save / load preserves bag contents
+PASS: Save / load preserves imported image
+PASS: Imported card is restored from saved bag
+RESULT: 71 / 71 checks passed
+
+input_smoke
+PASS: Projected start point hits token
+PASS: Mouse press selects and begins hold
+PASS: Mouse drag and release through viewport puts token in bag
+PASS: Right-clicking bag offers Take out
+PASS: Context menu retrieves the token
+PASS: Ruler responds to mouse drag
+PASS: Draw responds to mouse drag
+RESULT: 7 / 7 INPUT checks passed
+
+network_smoke
+PASS: ENet server starts
+PASS: Client receives registered seat and table snapshot
+PASS: Guest draw to hand reaches host and returns private card
+PASS: Host deck decreases by one
+PASS: Host assigns card to guest seat
+PASS: Other-seat snapshot conceals private guest card
+PASS: Guest stores item in host bag
+PASS: Host owns bag contents
+PASS: Guest retrieves item from synchronized bag
+PASS: Host permission reaches guest
+PASS: Read-only guest cannot modify counter
+PASS: Guest chat reaches host
+PASS: Host sees disconnect
+PASS: Reconnect restores reserved seat and hand
+RESULT: 14 / 14 NETWORK checks passed
+
+feature_smoke
+PASS: Cards dropdown is initially available
+PASS: Spawn button creates 52-card deck
+PASS: Shuffle preserves count and changes order
+PASS: Deal puts cards into active seat
+PASS: Reveal moves private card to public play
+PASS: Flip hides card face
+PASS: Flip restores face
+PASS: Stack combines cards into a three-card deck
+PASS: Grid snapping aligns released item
+PASS: Throw gives released item a physical velocity
+PASS: Properties update title and physics mass
+PASS: Bounded custom rule increments counter
+PASS: Camera orbit changes yaw
+PASS: Camera pan changes target
+PASS: Camera zoom changes distance
+PASS: Top-down camera mode
+PASS: Custom board image imports as locked board
+PASS: Godot created a self-contained GLB fixture
+PASS: GLB model imports into table
+PASS: D100 roll completes and reports a result
+PASS: Completed D100 value is between one and 100
+RESULT: 21 / 21 FEATURE checks passed
+
+polish_smoke
+PASS: Click selects an entire group
+PASS: Shift-click deselects the entire group
+PASS: Picking a private card without moving does not reveal it
+PASS: Stationary click preserves private hand position
+PASS: Stationary click does not add a pointless undo step
+PASS: Select all excludes other players' private cards
+PASS: Ruler has a live distance preview
+PASS: Switching tools clears the preview
+PASS: Deck dropdown puts Draw to hand first
+PASS: Deck order does not invalidate its visible geometry
+PASS: Small remote position changes interpolate rather than jump
+PASS: Interpolation converges to host position
+PASS: Large remote changes snap immediately
+RESULT: 13 / 13 POLISH checks passed

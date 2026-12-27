@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "objects": [
+    {
+      "id": 1,
+      "kind": "board",
+      "title": "Board",
+      "data": {},
+      "color": "#d4c8ae",
+      "position": [
+        0,
+        1.22,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angular": [
+        0,
+        0,
+        0
+      ],
+      "mass": 0.3,
+      "locked": true,
+      "group": 0,
+      "hand": -1,
+      "held": 0
+    },
+    {
+      "id": 2,
+      "kind": "token",
+      "title": "Token",
+      "data": {},
+      "color": "#d9b677",
+      "position": [
+        -1.2,
+        1.34,
+        -0.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angular": [
+        0,
+        0,
+        0
+      ],
+      "mass": 0.3,
+      "locked": false,
+      "group": 0,
+      "hand": -1,
+      "held": 0
+    },
+    {
+      "id": 3,
+      "kind": "token",
+      "title": "Token",
+      "data": {},
+      "color": "#d9b677",
+      "position": [
+        -0.4,
+        1.34,
+        -0.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angular": [
+        0,
+        0,
+        0
+      ],
+      "mass": 0.3,
+      "locked": false,
+      "group": 0,
+      "hand": -1,
+      "held": 0
+    },
+    {
+      "id": 4,
+      "kind": "token",
+      "title": "Token",
+      "data": {},
+      "color": "#d9b677",
+      "position": [
+        0.4,
+        1.34,
+        -0.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angular": [
+        0,
+        0,
+        0
+      ],
+      "mass": 0.3,
+      "locked": false,
+      "group": 0,
+      "hand": -1,
+      "held": 0
+    },
+    {
+      "id": 5,
+      "kind": "token",
+      "title": "Token",
+      "data": {},
+      "color": "#d9b677",
+      "position": [
+        1.2,
+        1.34,
+        -0.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angular": [
+        0,
+        0,
+        0
+      ],
+      "mass": 0.3,
+      "locked": false,
+      "group": 0,
+      "hand": -1,
+      "held": 0
+    },
+    {
+      "id": 6,
+      "kind": "token",
+      "title": "Token",
+      "data": {},
+      "color": "#333c41",
+      "position": [
+        -1.2,
+        1.34,
+        0.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angular": [
+        0,
+        0,
+        0
+      ],
+      "mass": 0.3,
+      "locked": false,
+      "group": 0,
+      "hand": -1,
+      "held": 0
+    },
+    {
+      "id": 7,
+      "kind": "token",
+      "title": "Token",
+      "data": {},
+      "color": "#333c41",
+      "position": [
+        -0.4,
+        1.34,
+        0.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angular": [
+        0,
+        0,
+        0
+      ],
+      "mass": 0.3,
+      "locked": false,
+      "group": 0,
+      "hand": -1,
+      "held": 0
+    },
+    {
+      "id": 8,
+      "kind": "token",
+      "title": "Token",
+      "data": {},
+      "color": "#333c41",
+      "position": [
+        0.4,
+        1.34,
+        0.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angular": [
+        0,
+        0,
+        0
+      ],
+      "mass": 0.3,
+      "locked": false,
+      "group": 0,
+      "hand": -1,
+      "held": 0
+    },
+    {
+      "id": 9,
+      "kind": "token",
+      "title": "Token",
+      "data": {},
+      "color": "#333c41",
+      "position": [
+        1.2,
+        1.34,
+        0.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angular": [
+        0,
+        0,
+        0
+      ],
+      "mass": 0.3,
+      "locked": false,
+      "group": 0,
+      "hand": -1,
+      "held": 0
+    }
+  ],
+  "assets": {},
+  "annotations": [],
+  "next_id": 10,
+  "next_group": 1
+}
