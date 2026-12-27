@@ -12,6 +12,7 @@ exit /b 0
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $repo = '24tonsofcement/pooptop'
 $assetName = 'Tabletop-Poopbox-project.zip'
@@ -81,7 +82,7 @@ function Expand-VerifiedZip([string]$archivePath,[string]$destination,[long]$lim
                 $outputStream = [IO.File]::Open($target,[IO.FileMode]::CreateNew)
                 try { $inputStream.CopyTo($outputStream) } finally { $outputStream.Dispose() }
             } finally { $inputStream.Dispose() }
-            if ((Get-Item -LiteralPath $target).Length -ne $entry.Length) { throw 'Incorrect extracted file size.' }
+            if ((Get-Item -LiteralPath $target -Force).Length -ne $entry.Length) { throw 'Incorrect extracted file size.' }
         }
     } finally { $archive.Dispose() }
 }
@@ -167,6 +168,16 @@ function Test-Launcher {
         $rejected=$false
         try { Expand-VerifiedZip $bad (Join-Path $testRoot 'bad') 1024 } catch { $rejected=$true }
         if (-not $rejected -or (Test-Path -LiteralPath (Join-Path $testRoot 'escape.txt'))) { throw 'ZIP traversal accepted.' }
+        $distribution=Join-Path (Split-Path -Parent $env:POOPBOX_LAUNCHER) 'dist'
+        $localPackage=Join-Path $distribution $assetName
+        if (Test-Path -LiteralPath $localPackage) {
+            $metadata=Get-Content -LiteralPath (Join-Path $distribution 'release.json') -Raw | ConvertFrom-Json
+            if ((Get-FileHash -LiteralPath $localPackage -Algorithm SHA256).Hash -ine $metadata.sha256) { throw 'Release package checksum incorrect.' }
+            $gamePath=Join-Path $testRoot 'game'
+            Expand-VerifiedZip $localPackage $gamePath 268435456
+            if (-not (Test-Path -LiteralPath (Join-Path $gamePath 'Tabletop Poopbox/project.godot'))) { throw 'Release project missing.' }
+            Write-Host 'PASS: actual game release archive'
+        }
     } finally { Remove-Item -LiteralPath $testRoot -Recurse -Force -ErrorAction SilentlyContinue }
     Write-Host 'PASS: launcher version, metadata and archive safety'
 }
